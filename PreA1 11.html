@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-A1 · Prepara la Unidad 11 · Repaso del día a día</title>
+<style>
+  :root{
+    --green-dark:#1B6B49; --green:#1B8A5A; --green-mid:#2A9466; --green-bright:#2BA36F; --green-pale:#BDE8CE;
+    --mint:#DCF6E7; --bg:#F0FBF4; --text:#1F2A25; --muted:#5E6F66;
+    --ok:#2BA36F; --bad:#C4622D; --white:#FFFFFF; --card-border:#C8F0D8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Calibri,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.45}
+  .wrap{max-width:860px;margin:0 auto;padding:0 16px 40px}
+  header{background:var(--green-dark);color:var(--white);padding:28px 16px 24px;text-align:center}
+  .eyebrow{display:inline-block;background:var(--green-bright);color:var(--white);font-size:12px;font-weight:700;letter-spacing:.08em;padding:5px 14px;border-radius:20px;text-transform:uppercase}
+  h1{font-family:Cambria,Georgia,serif;font-size:34px;margin:12px 0 6px}
+  .sub{margin:0;opacity:.92}
+  .progress{max-width:860px;margin:18px auto 0;padding:0 16px}
+  .bar{height:10px;background:var(--green-pale);border-radius:6px;overflow:hidden}
+  .bar span{display:block;height:100%;width:0;background:var(--green-bright);transition:width .4s}
+  .ptext{font-size:14px;color:var(--muted);text-align:right;margin-top:4px}
+  .warn{display:none;gap:10px;align-items:center;border:1px solid var(--bad);color:#7a3418;background:#FBEDE5;border-radius:12px;padding:10px 14px;margin-top:16px;font-size:14px}
+  .ico{width:22px;height:22px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .task{background:var(--white);border:1px solid var(--card-border);border-radius:16px;padding:22px 20px;margin-top:22px;box-shadow:0 2px 6px rgba(27,107,73,.07)}
+  .task h2{font-family:Cambria,Georgia,serif;color:var(--green-dark);font-size:24px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--green-dark);color:#fff;font-size:17px;font-family:Calibri,Arial,sans-serif;font-weight:700;flex-shrink:0}
+  .tag{display:inline-block;background:var(--mint);color:var(--green-dark);font-size:13px;font-weight:700;padding:3px 12px;border-radius:14px;margin-bottom:10px}
+  .inst{margin:4px 0 2px;font-weight:600;display:flex;align-items:center;gap:8px}
+  .inst .ico{color:var(--green)}
+  .en{margin:0 0 14px;font-size:14px;color:var(--muted);font-style:italic}
+  .play{border:none;background:var(--green);color:#fff;border-radius:24px;padding:8px 16px;font-size:15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .play .ico{width:18px;height:18px}
+  .play:hover{background:var(--green-dark)}
+  .actions{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+  .check{border:none;background:var(--green-dark);color:#fff;border-radius:10px;padding:10px 22px;font-size:16px;font-weight:700;cursor:pointer}
+  .check:hover{background:var(--green)}
+  .score{font-weight:700;color:var(--green-dark)}
+
+  .mark{font-weight:700;font-size:20px;min-width:20px}
+
+  /* Tarea 1: botones de ayuda */
+  .help{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+  .sit{border:1px solid var(--card-border);border-radius:14px;padding:14px;background:var(--bg);min-height:190px}
+  .sitn{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .sitt{display:flex;align-items:center;gap:10px;font-family:Cambria,Georgia,serif;font-size:20px;font-weight:700;color:var(--green-dark);margin:8px 0 4px}
+  .sitt .ico{width:34px;height:34px;flex-shrink:0}
+  .site{font-size:14px;color:var(--muted);font-style:italic;margin-bottom:10px}
+  .sfeed{min-height:22px;font-weight:700;margin-top:8px}
+  .sfeed.ok{color:var(--ok)} .sfeed.bad{color:var(--bad)}
+  .panel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .hb{border:2px solid var(--green-mid);background:#fff;color:var(--green-dark);border-radius:14px;padding:12px 8px;font-size:16px;font-weight:700;cursor:pointer;min-height:56px}
+  .hb:hover{background:var(--mint)}
+  .hb.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+  .hb.bad{background:#FBEDE5;border-color:var(--bad);color:var(--bad)}
+  .hdots{display:flex;gap:6px;margin-top:10px}
+  .hdot{width:12px;height:12px;border-radius:50%;background:var(--green-pale)}
+  .hdot.ok{background:var(--ok)} .hdot.bad{background:var(--bad)}
+
+  /* Tarea 2: pasapalabra */
+  .rosco-wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:center}
+  .rosco{position:relative;width:300px;height:300px}
+  .rl{position:absolute;width:42px;height:42px;border-radius:50%;background:var(--green-mid);color:#fff;font-family:Cambria,Georgia,serif;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);transition:transform .2s}
+  .rl.cur{background:#C98A12;transform:translate(-50%,-50%) scale(1.18)}
+  .rl.ok{background:var(--ok)} .rl.bad{background:var(--bad)}
+  .rcenter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:var(--green-dark)}
+  .rcenter .big2{font-family:Cambria,Georgia,serif;font-size:34px;font-weight:700}
+  .rcenter small{display:block;font-size:12px;color:var(--muted)}
+  .rclue{border:1px solid var(--card-border);border-radius:14px;padding:16px;background:var(--bg)}
+  .rlet{font-size:14px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+  .rtext{display:flex;align-items:center;gap:10px;font-size:19px;font-family:Cambria,Georgia,serif;font-weight:700;color:var(--green-dark);margin:6px 0 12px}
+  .rtext .ico{width:34px;height:34px;flex-shrink:0}
+  .rin{width:100%;font-size:20px;font-family:Cambria,Georgia,serif;font-weight:700;color:var(--green-dark);border:2px solid var(--green-pale);border-radius:10px;padding:8px 12px}
+  .rin:focus{outline:none;border-color:var(--green-mid)}
+  .rbtns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .pass{border:2px solid #C98A12;background:#fff;color:#A06E0E;border-radius:10px;padding:9px 16px;font-size:15px;font-weight:700;cursor:pointer}
+  .rmsg{min-height:22px;margin-top:10px;font-weight:700}
+  .rmsg.ok{color:var(--ok)} .rmsg.bad{color:var(--bad)}
+
+  /* Tarea 3: fichas */
+  .spk{border:1px solid var(--card-border);border-radius:14px;padding:12px;margin-bottom:12px}
+  .spk.ok{border-color:var(--ok);background:#F3FBF6} .spk.bad{border-color:var(--bad);background:#FDF5F0}
+  .spkh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
+  .avatar .ico{width:22px;height:22px}
+  .spkh b{color:var(--green-dark);font-size:17px}
+  .spkh .mark{margin-left:auto}
+  .spk.ok .mark{color:var(--ok)} .spk.bad .mark{color:var(--bad)}
+  .idcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .idc{border:2px solid var(--green-pale);background:#fff;border-radius:12px;padding:10px;cursor:pointer;text-align:left;color:var(--text);font-size:15px;display:flex;flex-direction:column;gap:5px}
+  .idc .idt{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+  .idc .row{display:flex;align-items:center;gap:6px}
+  .idc .row .ico{width:18px;height:18px;color:var(--green-dark)}
+  .idc.sel{border-color:var(--green-dark);background:var(--mint)}
+  .spk.ok .idc.sel{border-color:var(--ok)} .spk.bad .idc.sel{border-color:var(--bad);background:#FBEDE5}
+
+  /* Tarea 4: gira y completa */
+  .spins{display:flex;flex-direction:column;gap:10px}
+  .sp{display:flex;align-items:center;gap:10px;border:1px solid var(--card-border);border-radius:12px;padding:8px 12px;flex-wrap:wrap}
+  .sp .beg{font-family:Cambria,Georgia,serif;font-weight:700;font-size:18px;color:var(--green-dark);min-width:190px}
+  .wheel{display:flex;align-items:center;gap:6px}
+  .arr{width:34px;height:34px;border-radius:50%;border:2px solid var(--green-mid);background:#fff;color:var(--green-dark);font-size:18px;font-weight:700;cursor:pointer;padding:0;line-height:1}
+  .end{min-width:200px;text-align:center;padding:6px 12px;border-radius:10px;background:var(--bg);border:2px dashed var(--green-pale);font-size:17px;font-family:Cambria,Georgia,serif;color:var(--muted)}
+  .end.set{border-style:solid;border-color:var(--green-mid);color:var(--text);background:#fff}
+  .sp.ok{border-color:var(--ok);background:#F3FBF6} .sp.bad{border-color:var(--bad);background:#FDF5F0}
+  .sp .mark{margin-left:auto}
+  .sp.ok .mark{color:var(--ok)} .sp.bad .mark{color:var(--bad)}
+  .final{background:var(--green-dark);color:#fff;border-radius:16px;padding:22px;margin-top:26px;text-align:center}
+  .final .big{font-family:Cambria,Georgia,serif;font-size:30px;margin:6px 0}
+  .final button{background:#fff;color:var(--green-dark);border:none;border-radius:10px;padding:9px 20px;font-weight:700;font-size:15px;cursor:pointer;margin-top:8px}
+  footer{text-align:center;color:var(--muted);margin-top:26px;font-family:Cambria,Georgia,serif;font-size:18px}
+  @media (max-width:760px){h1{font-size:27px}.help,.rosco-wrap{grid-template-columns:1fr}.rosco{margin:0 auto}.idcards{grid-template-columns:1fr}.sp .beg{min-width:0}.end{min-width:150px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-life" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/></symbol>
+    <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="3" r="1.5"/><circle cx="21" cy="12" r="1.5"/><circle cx="12" cy="21" r="1.5"/><circle cx="3" cy="12" r="1.5"/></symbol>
+    <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16a3 3 0 0 1 6 0M14 10h4M14 13h4"/></symbol>
+    <symbol id="i-spin" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H5a1 1 0 0 1-1-1v-4zM20 15h-3v5h2a1 1 0 0 0 1-1v-4z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+    <!-- situaciones -->
+    <symbol id="s-fast" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4zM8 9h1M11 9h1M14 9h1M17 9h.5M8 12h6"/><path d="M1 8h2M1 11h2"/></symbol>
+    <symbol id="s-what" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5M12 16.5v.1"/></symbol>
+    <symbol id="s-word" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0zM12 12v6.5a2 2 0 0 1-4 0"/></symbol>
+    <symbol id="s-again" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l4 6M21 9l-4 6"/></symbol>
+    <symbol id="s-dunno" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 10h.01M15.5 10h.01M9 15.5c2-1 4-1 6 0"/></symbol>
+    <symbol id="s-bump" viewBox="0 0 24 24"><circle cx="7" cy="5" r="2"/><circle cx="17" cy="5" r="2"/><path d="M7 7v6l-2 7M7 13l2 7M17 7v6l-2 7M17 13l2 7M10 9l1.5 1.5M14 9l-1.5 1.5"/></symbol>
+    <!-- iconos de repaso -->
+    <symbol id="r-abuelo" viewBox="0 0 24 24"><circle cx="10" cy="4.5" r="2.2"/><path d="M10 7l1 6.5M8 9.5l2 1 4 1.5M11 13.5l-2.5 7.5M11 13.5l2.5 7.5M17 11v10M17 11a1.6 1.6 0 0 0-3 0"/></symbol>
+    <symbol id="r-billete" viewBox="0 0 24 24"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M15 8v1.5M15 11.25v1.5M15 14.5v1.5"/></symbol>
+    <symbol id="r-tarta" viewBox="0 0 24 24"><path d="M4 21h16v-8H4zM4 16c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 4 0M12 13V9M12 6.5c-.8-.8-.8-2 0-3 .8 1 .8 2.2 0 3"/></symbol>
+    <symbol id="r-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="r-gafas" viewBox="0 0 24 24"><circle cx="6.8" cy="13.5" r="3.6"/><circle cx="17.2" cy="13.5" r="3.6"/><path d="M10.4 13.2c1-1 2.2-1 3.2 0M3.3 12.5 2 9M20.7 12.5 22 9"/></symbol>
+    <symbol id="r-familia" viewBox="0 0 36 24"><circle cx="9" cy="8" r="3.3"/><path d="M3 22a6 6 0 0 1 12 0"/><circle cx="27" cy="8" r="3.3"/><path d="M21 22a6 6 0 0 1 12 0"/></symbol>
+    <symbol id="r-mapa" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></symbol>
+    <symbol id="r-paraguas" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0zM12 12v6.5a2 2 0 0 1-4 0"/></symbol>
+    <symbol id="r-zumo" viewBox="0 0 24 24"><path d="M6 7h12l-1.5 13h-9zM6.4 11h11.2M14 7l2-4h3"/></symbol>
+    <symbol id="r-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></symbol>
+    <symbol id="r-cake" viewBox="0 0 24 24"><path d="M4 21h16v-8H4zM12 13V9M12 6.5c-.8-.8-.8-2 0-3 .8 1 .8 2.2 0 3"/></symbol>
+    <symbol id="r-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol>
+    <symbol id="r-people" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20a6 6 0 0 1 12 0M10 20a6 6 0 0 1 12 0"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <span class="eyebrow">Pre-A1 · Español · Prepara la Unidad 11</span>
+  <h1>Repaso del día a día</h1>
+  <p class="sub">Frases para pedir ayuda y repaso de las unidades 1 a 10.</p>
+</header>
+<div class="progress"><div class="bar"><span id="bar"></span></div><div class="ptext" id="ptext">0 / 26</div></div>
+
+<div class="wrap">
+  <div class="warn" id="warn"><svg class="ico"><use href="#i-info"/></svg><span>Tu navegador no tiene voz en español. Abre esta página en Microsoft Edge o Google Chrome para escuchar el audio.</span></div>
+
+  <!-- TAREA 1 -->
+  <section class="task">
+    <h2><span class="num">1</span>Botones de ayuda</h2>
+    <span class="tag">Vocabulario: frases para pedir ayuda</span>
+    <p class="inst"><svg class="ico"><use href="#i-life"/></svg>Lee la situación (y escucha). ¿Qué dices? Toca la frase.</p>
+    <p class="en">Read each situation (and listen when there is audio). Tap the phrase you say. You get a point when you choose right the first time.</p>
+    <div class="help">
+      <div class="sit">
+        <div class="sitn" id="sitn"></div>
+        <div class="sitt" id="sitt"></div>
+        <div class="site" id="site"></div>
+        <div id="sitplay"></div>
+        <div class="sfeed" id="sfeed"></div>
+        <div class="hdots" id="hdots"></div>
+      </div>
+      <div class="panel" id="panel"></div>
+    </div>
+    <div class="actions"><span class="score" id="s1"></span></div>
+  </section>
+
+  <!-- TAREA 2 -->
+  <section class="task">
+    <h2><span class="num">2</span>El rosco del repaso</h2>
+    <span class="tag">Repaso: vocabulario de las unidades 1 a 10</span>
+    <p class="inst"><svg class="ico"><use href="#i-wheel"/></svg>Lee la pista y escribe la palabra. Empieza por la letra del rosco.</p>
+    <p class="en">A word game: read the clue and write the word. It starts with the orange letter. You have one try for each letter. Don't know? Tap <b>Pasapalabra</b> and come back later.</p>
+    <div class="rosco-wrap">
+      <div class="rosco" id="rosco"><div class="rcenter"><div class="big2" id="rok">0</div><small>aciertos</small></div></div>
+      <div class="rclue">
+        <div class="rlet" id="rlet"></div>
+        <div class="rtext" id="rtext"></div>
+        <input class="rin" id="rin" type="text" autocomplete="off" spellcheck="false" placeholder="Escribe aquí…">
+        <div class="rbtns"><button class="check" id="rgo">Comprobar</button><button class="pass" id="rpass">Pasapalabra</button></div>
+        <div class="rmsg" id="rmsg"></div>
+      </div>
+    </div>
+    <div class="actions"><span class="score" id="s2"></span></div>
+  </section>
+
+  <!-- TAREA 3 -->
+  <section class="task">
+    <h2><span class="num">3</span>¿Cuál es su ficha?</h2>
+    <span class="tag">Escuchar: información personal</span>
+    <p class="inst"><svg class="ico"><use href="#i-id"/></svg>Escucha a cada persona y elige su ficha.</p>
+    <p class="en">Listen to each person and choose their card. The cards are very similar: listen to every detail!</p>
+    <div id="spks"></div>
+    <div class="actions"><button class="check" data-task="3">Comprobar</button><span class="score" id="s3"></span></div>
+  </section>
+
+  <!-- TAREA 4 -->
+  <section class="task">
+    <h2><span class="num">4</span>Gira y completa</h2>
+    <span class="tag">Repaso: frases de cada día</span>
+    <p class="inst"><svg class="ico"><use href="#i-spin"/></svg>Usa las flechas ◀ ▶ y busca el final de cada frase.</p>
+    <p class="en">Use the arrows to turn the wheel and find the right end for each sentence.</p>
+    <div class="spins" id="spins"></div>
+    <div class="actions"><button class="check" data-task="4">Comprobar</button><span class="score" id="s4"></span></div>
+  </section>
+
+  <div class="final">
+    <div>Tu puntuación total</div>
+    <div class="big" id="total">0 / 26</div>
+    <div id="msg">Haz las cuatro tareas y pulsa «Comprobar».</div>
+    <button id="reset">Empezar otra vez</button>
+  </div>
+
+  <footer>¡Nos vemos en clase! — Fernanda.</footer>
+</div>
+
+<script>
+(function(){
+  const icon = (id) => '<svg class="ico"><use href="#'+id+'"/></svg>';
+  const el = (tag, cls, txt) => { const e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; };
+  function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+  const norm = (s) => s.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+
+  /* ---------- VOZ (automática: mujer / hombre) ---------- */
+  const synth = window.speechSynthesis;
+  let vF = null, vM = null, fakeMale = false;
+  const FEMALE = /\b(elvira|luc[ií]a|helena|laura|m[oó]nica|paulina|marisol|abril|esperanza|ximena|triana|irene|estrella|dalia|elena|sof[ií]a|camila|catalina|salom[eé]|valentina|beatriz|candela|carlota|nuria|larissa|lola|marta|mar[ií]a|renata|yolanda|karina|andrea|tania|nora|carla|google español|female|mujer)\b/i;
+  const MALE = /\b([aá]lvaro|jorge|pablo|diego|ra[uú]l|enrique|arnau|dar[ií]o|tom[aá]s|juan|carlos|gonzalo|manuel|alonso|andr[eé]s|gerardo|lorenzo|cristian|federico|emilio|sa[uú]l|el[ií]as|alex|mateo|pedro|rodrigo|roberto|javier|luis|marcelo|mario|sergio|v[ií]ctor|yago|rafael|jos[eé]|nil|teo|luciano|alberto|francisco|miguel|antonio|male|hombre)\b/i;
+  function quality(v){
+    let q = 0;
+    if(/natural|neural|online/i.test(v.name)) q += 100;
+    if(/premium|enhanced|mejorada/i.test(v.name)) q += 80;
+    if(/google/i.test(v.name)) q += 60;
+    if(/^es[-_]ES/i.test(v.lang)) q += 30;
+    if(!v.localService) q += 5;
+    return q;
+  }
+  function loadVoices(){
+    if(!synth) return;
+    const all = synth.getVoices();
+    const es = all.filter(v => /^es/i.test(v.lang)).sort((a,b)=>quality(b)-quality(a));
+    const mal = es.filter(v => MALE.test(v.name) && !/female/i.test(v.name));
+    let fem = es.filter(v => FEMALE.test(v.name) && !mal.includes(v));
+    if(!fem.length) fem = es.filter(v => !mal.includes(v));
+    vF = fem[0] || es[0] || null;
+    vM = mal[0] || vF;
+    fakeMale = !mal.length;
+    document.getElementById('warn').style.display = (all.length && !es.length) ? 'flex' : 'none';
+  }
+  if(!synth){ document.getElementById('warn').style.display='flex'; }
+  else { loadVoices(); synth.onvoiceschanged = loadVoices; }
+
+  let curBtn = null, token = 0, st = null;
+  function setBtn(b, state){
+    if(!b) return;
+    b.dataset.state = state;
+    b.innerHTML = (state==='playing' ? icon('i-pause')+'Pausa' : state==='paused' ? icon('i-play')+'Seguir' : icon('i-speaker')+b.dataset.label);
+  }
+  function finish(my){ if(my !== token) return; setBtn(curBtn,'idle'); curBtn = null; st = null; }
+  function next(my){
+    if(!st || my !== token) return;
+    if(st.idx >= st.lines.length){ finish(my); return; }
+    const l = st.lines[st.idx];
+    const u = new SpeechSynthesisUtterance(l.t);
+    u.rate = l.r || 0.92; u.pitch = 1;
+    const v = l.v === 'M' ? vM : vF;
+    if(v){ u.voice = v; u.lang = v.lang; } else { u.lang = 'es-ES'; }
+    if(l.v === 'M' && fakeMale) u.pitch = 0.8;
+    u.onend = () => {
+      if(!st || my !== token) return;
+      st.idx++;
+      if(st.paused) return;
+      st.timer = setTimeout(()=>next(my), st.lines.length > 1 ? 350 : 0);
+    };
+    synth.speak(u);
+  }
+  function say(lines, btn){
+    if(!synth) return;
+    if(btn && btn === curBtn && st){
+      if(btn.dataset.state === 'playing'){ st.paused = true; clearTimeout(st.timer); if(synth.speaking) synth.pause(); setBtn(btn,'paused'); return; }
+      if(btn.dataset.state === 'paused'){ st.paused = false; setBtn(btn,'playing'); if(synth.paused) synth.resume(); else next(token); return; }
+    }
+    synth.cancel(); if(st) clearTimeout(st.timer);
+    setBtn(curBtn,'idle');
+    const my = ++token; curBtn = btn || null; setBtn(curBtn,'playing');
+    st = {lines, idx:0, paused:false, timer:null};
+    next(my);
+  }
+  const playBtn = (label) => { const b = el('button','play'); b.dataset.label = label; setBtn(b,'idle'); return b; };
+
+
+  /* ---------- PUNTUACIÓN ---------- */
+  const scores = {1:0,2:0,3:0,4:0};
+  const TOTAL = 26;
+  function updateTotal(){
+    const s = scores[1]+scores[2]+scores[3]+scores[4];
+    document.getElementById('total').textContent = s+' / '+TOTAL;
+    document.getElementById('ptext').textContent = s+' / '+TOTAL;
+    document.getElementById('bar').style.width = (s/TOTAL*100)+'%';
+    document.getElementById('msg').textContent =
+      s===TOTAL ? '¡Perfecto! Ya estás preparado/a para la Unidad 11.' :
+      s>=19 ? '¡Muy bien! Repasa los errores y vuelve a comprobar.' :
+      s>0 ? '¡Buen comienzo! Repite las tareas y vuelve a comprobar.' : 'Haz las cuatro tareas y pulsa «Comprobar».';
+  }
+
+  /* ---------- TAREA 1: botones de ayuda ---------- */
+  const PHR = ['No entiendo.','Otra vez, por favor.','Más despacio, por favor.','¿Cómo se dice…?','No sé.','Perdón.'];
+  const SIT = [
+    {ic:'s-fast', t:'Una persona habla muy rápido.', en:'Someone speaks very fast.', a:'Más despacio, por favor.', audio:[{t:'Hola qué tal me llamo Rodrigo soy de Valencia y trabajo en un banco en el centro', v:'M', r:1.7}]},
+    {ic:'s-word', t:'Quieres decir «umbrella» en español.', en:'You want to say "umbrella" in Spanish.', a:'¿Cómo se dice…?'},
+    {ic:'s-what', t:'Escuchas una palabra nueva. No la entiendes.', en:'You hear a new word. You don\'t understand it.', a:'No entiendo.', audio:[{t:'¿Tienes un sacacorchos?', v:'F', r:0.9}]},
+    {ic:'s-dunno', t:'Entiendes la pregunta, pero no tienes la respuesta.', en:'You understand the question, but you don\'t have the answer.', a:'No sé.', audio:[{t:'¿Cuántos años tiene el profesor?', v:'F', r:0.9}]},
+    {ic:'s-again', t:'Hay ruido. Quieres escuchar la frase otra vez.', en:'It\'s noisy. You want to hear the sentence again.', a:'Otra vez, por favor.'},
+    {ic:'s-bump', t:'En el metro, chocas con una persona.', en:'On the metro, you bump into someone.', a:'Perdón.'}
+  ];
+  const panel = document.getElementById('panel'), hdots = document.getElementById('hdots');
+  SIT.forEach(()=>hdots.appendChild(el('span','hdot')));
+  let si = 0, sTried = false, helpPts = 0, lockH = false;
+  const hbs = shuffle(PHR).map(ph=>{ const b = el('button','hb',ph); b.dataset.v = ph; panel.appendChild(b); return b; });
+  function showSit(){
+    const it = SIT[si]; sTried = false; lockH = false;
+    hbs.forEach(b=>{ b.classList.remove('ok','bad'); b.disabled = false; });
+    document.getElementById('sitn').textContent = 'Situación '+(si+1)+' de '+SIT.length;
+    document.getElementById('sitt').innerHTML = icon(it.ic)+'<span>'+it.t+'</span>';
+    document.getElementById('site').textContent = it.en;
+    const sp = document.getElementById('sitplay'); sp.innerHTML='';
+    if(it.audio){ const b = playBtn('Escucha'); b.addEventListener('click',()=>say(it.audio, b)); sp.appendChild(b); }
+    const f = document.getElementById('sfeed'); f.textContent=''; f.className='sfeed';
+  }
+  hbs.forEach(b=>b.addEventListener('click',()=>{
+    if(lockH || si >= SIT.length) return;
+    const it = SIT[si], f = document.getElementById('sfeed');
+    if(b.dataset.v === it.a){
+      lockH = true; b.classList.add('ok');
+      if(!sTried) helpPts++;
+      hdots.children[si].classList.add(sTried?'bad':'ok');
+      f.textContent = '¡Correcto! «'+it.a+'»'; f.className='sfeed ok';
+      scores[1] = helpPts; document.getElementById('s1').textContent = helpPts+' / '+SIT.length; updateTotal();
+      si++;
+      if(si < SIT.length) setTimeout(showSit, 1200);
+      else setTimeout(()=>{ document.getElementById('sitn').textContent='¡Terminado!'; document.getElementById('sitt').innerHTML='<span>¡Ya sabes pedir ayuda!</span>'; document.getElementById('site').textContent=''; document.getElementById('sitplay').innerHTML=''; hbs.forEach(x=>{x.classList.remove('ok','bad'); x.disabled=true;}); }, 1200);
+    } else { sTried = true; b.classList.add('bad'); b.disabled = true; f.textContent='No. Prueba otra frase.'; f.className='sfeed bad'; }
+  }));
+  showSit();
+
+  /* ---------- TAREA 2: el rosco ---------- */
+  const ROSCO = [
+    ['A','Empieza por A','El padre de tu padre.','abuelo','r-abuelo'],
+    ['B','Empieza por B','Lo necesitas para el metro o el tren.','billete','r-billete'],
+    ['C','Empieza por C','El día de tu fiesta: es tu ___.','cumpleaños','r-tarta'],
+    ['D','Empieza por D','El día después del sábado.','domingo','r-cal'],
+    ['E','Empieza por E','El mes número 1 del año.','enero','r-cal'],
+    ['G','Empieza por G','Las necesitas para leer.','gafas','r-gafas'],
+    ['H','Empieza por H','El hijo de tus padres (no eres tú).','hermano','r-familia'],
+    ['M','Empieza por M','Lo necesitas en una ciudad nueva: ¿dónde está el museo?','mapa','r-mapa'],
+    ['P','Empieza por P','Lo necesitas cuando llueve.','paraguas','r-paraguas'],
+    ['Z','Empieza por Z','Una bebida de fruta.','zumo','r-zumo']
+  ];
+  const rosco = document.getElementById('rosco');
+  const letEls = ROSCO.map((r,i)=>{
+    const a = -Math.PI/2 + i*2*Math.PI/ROSCO.length;
+    const d = el('div','rl',r[0]); d.style.left = (150 + 125*Math.cos(a))+'px'; d.style.top = (150 + 125*Math.sin(a))+'px';
+    rosco.appendChild(d); return d;
+  });
+  const state = ROSCO.map(()=>null); // null pendiente, true ok, false mal
+  let ri = 0, rOk = 0;
+  const rin = document.getElementById('rin'), rmsg = document.getElementById('rmsg');
+  function nextPending(from){ for(let k=1;k<=ROSCO.length;k++){ const j=(from+k)%ROSCO.length; if(state[j]===null) return j; } return -1; }
+  function showR(){
+    letEls.forEach(x=>x.classList.remove('cur'));
+    if(ri < 0){ document.getElementById('rlet').textContent='¡Rosco terminado!'; document.getElementById('rtext').innerHTML='<span>'+rOk+' / '+ROSCO.length+' aciertos</span>'; rin.style.display='none'; document.getElementById('rgo').style.display='none'; document.getElementById('rpass').style.display='none'; return; }
+    const r = ROSCO[ri]; letEls[ri].classList.add('cur');
+    document.getElementById('rlet').textContent = r[1];
+    document.getElementById('rtext').innerHTML = icon(r[4])+'<span>'+r[2]+'</span>';
+    rin.value='';
+  }
+  function answer(){
+    if(ri < 0 || !rin.value.trim()) return;
+    const r = ROSCO[ri]; const ok = norm(rin.value) === norm(r[3]);
+    state[ri] = ok; letEls[ri].classList.add(ok?'ok':'bad');
+    if(ok){ rOk++; rmsg.textContent='¡Correcto! '+r[3]; rmsg.className='rmsg ok'; }
+    else { rmsg.textContent='No. La palabra es: '+r[3]; rmsg.className='rmsg bad'; }
+    document.getElementById('rok').textContent = rOk;
+    scores[2] = rOk; document.getElementById('s2').textContent = rOk+' / '+ROSCO.length; updateTotal();
+    ri = nextPending(ri); showR(); if(ri>=0) rin.focus({preventScroll:true});
+  }
+  document.getElementById('rgo').addEventListener('click',answer);
+  rin.addEventListener('keydown',e=>{ if(e.key==='Enter') answer(); });
+  document.getElementById('rpass').addEventListener('click',()=>{ const n = nextPending(ri); rmsg.textContent='¡Pasapalabra!'; rmsg.className='rmsg'; if(n>=0) ri = n; showR(); });
+  showR();
+
+  /* ---------- TAREA 3: ¿cuál es su ficha? ---------- */
+  const SPK = [
+    {n:'Persona 1', v:'M', c:'#1B8A5A', t:'Hola, me llamo Nico. Soy de Argentina. Tengo veinte años. Me gusta el fútbol.',
+     cards:[['Argentina','20 años','el fútbol',1],['Argentina','30 años','el fútbol',0],['Chile','20 años','el fútbol',0]], k:['r-flag','r-cake','r-heart']},
+    {n:'Persona 2', v:'F', c:'#C98A12', t:'Soy Emma, de Alemania. Tengo treinta y cinco años. Me gustan los animales.',
+     cards:[['Alemania','25 años','los animales',0],['Alemania','35 años','los animales',1],['Alemania','35 años','las series',0]], k:['r-flag','r-cake','r-heart']},
+    {n:'Persona 3', v:'F', c:'#2BA36F', t:'Hola, soy Yuki. Soy de Japón. Mi cumpleaños es el tres de julio. Me gusta cocinar.',
+     cards:[['Japón','3 de junio','cocinar',0],['Japón','13 de julio','cocinar',0],['Japón','3 de julio','cocinar',1]], k:['r-flag','r-cal','r-heart']},
+    {n:'Persona 4', v:'M', c:'#1B6B49', t:'Me llamo Omar. Soy de México. Tengo dos hermanas. Me gusta la música.',
+     cards:[['México','2 hermanas','la música',1],['México','2 hermanos','la música',0],['México','2 hermanas','el cine',0]], k:['r-flag','r-people','r-heart']}
+  ];
+  const spks = document.getElementById('spks');
+  SPK.forEach(s=>{
+    const box = el('div','spk');
+    const h = el('div','spkh'); h.innerHTML = '<span class="avatar" style="background:'+s.c+'">'+icon('i-person')+'</span><b>'+s.n+'</b>';
+    const b = playBtn('Escucha'); b.addEventListener('click',()=>say([{t:s.t, v:s.v, r:0.85}], b)); h.appendChild(b);
+    h.appendChild(el('span','mark')); box.appendChild(h);
+    const g = el('div','idcards');
+    shuffle(s.cards).forEach(cd=>{
+      const c = el('button','idc'); c.dataset.ok = cd[3];
+      c.innerHTML = '<span class="idt">Ficha</span>' + cd.slice(0,3).map((v,i)=>'<span class="row">'+icon(s.k[i])+v+'</span>').join('');
+      c.addEventListener('click',()=>{ g.querySelectorAll('.idc').forEach(x=>x.classList.remove('sel')); c.classList.add('sel'); box.classList.remove('ok','bad'); box.querySelector('.mark').textContent=''; });
+      g.appendChild(c);
+    });
+    box.appendChild(g); spks.appendChild(box);
+  });
+
+  /* ---------- TAREA 4: gira y completa ---------- */
+  const PAIRS = [['Mi cumpleaños es','el 5 de mayo.'],['Tengo','treinta años.'],['Soy','de Chile.'],['El banco está','en el centro.'],['Me gustan','las series.'],['Un café,','por favor.']];
+  const ENDS = shuffle(PAIRS.map(p=>p[1]));
+  const spins = document.getElementById('spins');
+  PAIRS.forEach(([b,e])=>{
+    const r = el('div','sp'); r.dataset.ans = e; r._i = -1;
+    r.appendChild(el('span','beg',b));
+    const w = el('div','wheel');
+    const L = el('button','arr','◀'), R = el('button','arr','▶'), E = el('span','end','…');
+    const set = (d)=>{ r._i = (r._i + d + ENDS.length) % ENDS.length; if(r._i<0) r._i = 0; E.textContent = ENDS[r._i]; E.classList.add('set'); r.classList.remove('ok','bad'); r.querySelector('.mark').textContent=''; };
+    L.addEventListener('click',()=>set(r._i<0?1:-1)); R.addEventListener('click',()=>set(1));
+    L.setAttribute('aria-label','anterior'); R.setAttribute('aria-label','siguiente');
+    w.appendChild(L); w.appendChild(E); w.appendChild(R); r.appendChild(w);
+    r.appendChild(el('span','mark')); spins.appendChild(r);
+  });
+
+  /* ---------- COMPROBAR ---------- */
+  document.querySelectorAll('.check[data-task]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const t = btn.dataset.task; let n=0, max=0;
+      if(t==='3'){
+        max = SPK.length;
+        spks.querySelectorAll('.spk').forEach(b=>{ const s = b.querySelector('.idc.sel'); const ok = s && s.dataset.ok === '1'; b.classList.remove('ok','bad'); b.classList.add(ok?'ok':'bad'); b.querySelector('.mark').textContent = ok?'✓':'✗'; if(ok) n++; });
+      }
+      if(t==='4'){
+        max = PAIRS.length;
+        spins.querySelectorAll('.sp').forEach(r=>{ const ok = r._i>=0 && ENDS[r._i] === r.dataset.ans; r.classList.remove('ok','bad'); r.classList.add(ok?'ok':'bad'); r.querySelector('.mark').textContent = ok?'✓':'✗'; if(ok) n++; });
+      }
+      scores[t]=n;
+      document.getElementById('s'+t).textContent = n+' / '+max;
+      updateTotal();
+    });
+  });
+  document.getElementById('reset').addEventListener('click',()=>location.reload());
+})();
+</script>
+</body>
+</html>
